@@ -20,7 +20,7 @@ docker run -d --name son-monitor-ceilExporter -p 10000:10000/udp -p 9092:9091 so
 ```
 
 ### Usage
-Monitoring data from Openstack is transmited to metric exporter using the pipeline feature of the ceilometer. In order to enable the pipeline service and define the udp socket you must make the following congiguration in ceilometer side. 
+<p align="justify">Monitoring data from Openstack is transmited to metric exporter using the pipeline feature of the ceilometer. In order to enable the pipeline service and define the udp socket you must make the following congiguration in ceilometer side. 
 
 a. Set data collecting time interval and the metrics
 Open the `polling.yaml` file and make the apropiated configurations
@@ -52,7 +52,6 @@ sources:
         - hardware.system_stats.io.incoming.blocks
         - hardware.network.ip.incoming.datagrams
         - hardware.network.ip.outgoing.datagrams
-
 ```
 
 b. Set the `udp` socket in `pipeline.yaml`
@@ -150,7 +149,6 @@ sinks:
       publishers:
           - gnocchi://10.102.2.240:8041
           - udp://10.102.2.240:10000/
-
 ```
 
 c. Enable the pipeline feature by adding the following lines in `ceilometer.cong`
@@ -168,7 +166,6 @@ pipeline_cfg_file = pipeline.yaml
 
 # Configuration file for pipeline definition. (string value)
 cfg_file = polling.yaml
-
 ```
 
 d. Restart openstack ceilometer services
@@ -179,5 +176,4 @@ service ceilometer-agent-notification restart
 service ceilometer-api restart
 service ceilometer-agent-compute
 service ceilometer-collector restart
-
 ``` 
