@@ -1,4 +1,4 @@
-5GTANGO/SONATA ODL (OpenDayLight) monitoring client is used in order to gather monitoring data from ODL servers and push them to the monitoring server. 
+<p align="justify">5GTANGO/SONATA ODL (OpenDayLight) monitoring client is used in order to gather monitoring data from ODL servers and push them to the monitoring server. 
 
 Supported monitoring metrics are:
  * port_state_live
